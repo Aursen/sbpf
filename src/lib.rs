@@ -19,7 +19,7 @@ extern crate byteorder;
 extern crate combine;
 extern crate hash32;
 extern crate log;
-#[cfg(feature = "jit")]
+#[cfg(all(feature = "jit", not(target_os = "windows"), target_arch = "x86_64"))]
 extern crate rand;
 extern crate thiserror;
 
